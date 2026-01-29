@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Exit
+{% endblock %}
+
+{% block main %}
+
+    {% for car in cars %}
+        <tr>
+            <td>{{ car.license_plate }}</td>
+            <td>{{ car.entry_time }}</td>
+            <td>
+                <form action="/exit" method="post">
+                    <input type="hidden" name="license_plate" value="{{ car.license_plate }}">
+                    <button type="submit">Exit</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+
+{% endblock %}
